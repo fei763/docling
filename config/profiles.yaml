@@ -1,0 +1,70 @@
+profiles:
+  - id: "acs_standard"
+    matchers:
+      doi_prefixes: ["10.1021"]
+      text_signatures: ["ACS Publications"]
+    pipeline:
+      backend: "DoclingParse"
+      ocr_enabled: true
+    postprocess:
+      header_area: 0.10
+      footer_area: 0.08
+      imrad_strict_mode: true
+
+  - id: "elsevier_standard"
+    matchers:
+      doi_prefixes: ["10.1016"]
+      text_signatures: ["Elsevier", "ScienceDirect"]
+    pipeline:
+      backend: "DoclingParse"
+      ocr_enabled: true
+    postprocess:
+      header_area: 0.10
+      footer_area: 0.08
+      imrad_strict_mode: true
+
+  - id: "springer_standard"
+    matchers:
+      doi_prefixes: ["10.1007"]
+      text_signatures: ["Springer", "Springer Nature"]
+    pipeline:
+      backend: "DoclingParse"
+      ocr_enabled: true
+    postprocess:
+      header_area: 0.10
+      footer_area: 0.08
+      imrad_strict_mode: true
+
+  - id: "wiley_standard"
+    matchers:
+      doi_prefixes: ["10.1002"]
+      text_signatures: ["Wiley Online Library"]
+    pipeline:
+      backend: "DoclingParse"
+      ocr_enabled: true
+    postprocess:
+      header_area: 0.10
+      footer_area: 0.08
+      imrad_strict_mode: true
+
+  - id: "taylor_francis_standard"
+    matchers:
+      doi_prefixes: ["10.1080"]
+      text_signatures: ["Taylor & Francis", "Routledge"]
+    pipeline:
+      backend: "DoclingParse"
+      ocr_enabled: true
+    postprocess:
+      header_area: 0.10
+      footer_area: 0.08
+      imrad_strict_mode: true
+
+  - id: "unknown_fallback"
+    matchers: {}
+    pipeline:
+      backend: "DoclingParse"
+      ocr_enabled: true
+    postprocess:
+      header_area: 0.05
+      footer_area: 0.05
+      imrad_strict_mode: false
